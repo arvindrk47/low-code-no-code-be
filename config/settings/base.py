@@ -34,6 +34,7 @@ LOCAL_APPS = [
     'apps.dashboards',
     'apps.crm',
     'apps.kb',
+    'apps.itsm',
 ]
 
 AUTH_USER_MODEL = 'users.User'

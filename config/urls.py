@@ -8,4 +8,5 @@ urlpatterns = [
     path('api/v1/', include('apps.dashboards.urls')),
     path('api/v1/', include('apps.crm.urls')),
     path('api/v1/', include('apps.kb.urls')),
+    path('api/v1/', include('apps.itsm.urls')),
 ]
