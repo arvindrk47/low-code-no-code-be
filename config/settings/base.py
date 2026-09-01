@@ -35,6 +35,11 @@ LOCAL_APPS = [
     'apps.crm',
     'apps.kb',
     'apps.itsm',
+    'apps.workflows',
+    'apps.forms',
+    'apps.lms',
+    'apps.hr',
+    'apps.procurement',
 ]
 
 AUTH_USER_MODEL = 'users.User'

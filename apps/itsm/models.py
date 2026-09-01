@@ -86,6 +86,10 @@ class Ticket(models.Model):
     assignee      = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True, related_name='assigned_tickets')
     team          = models.ForeignKey(Team, on_delete=models.SET_NULL, null=True, blank=True, related_name='tickets')
     sla_policy    = models.ForeignKey(SLAPolicy, on_delete=models.SET_NULL, null=True, blank=True, related_name='tickets')
+    estimated_duration_hours = models.DecimalField(
+        max_digits=6, decimal_places=2, null=True, blank=True,
+        help_text="Expected hours to resolve. Auto-set from catalog item; overridable per ticket."
+    )
     tags          = models.JSONField(default=list, blank=True)
     custom_fields = models.JSONField(default=dict, blank=True)
     due_at        = models.DateTimeField(null=True, blank=True)

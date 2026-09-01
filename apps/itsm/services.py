@@ -105,11 +105,15 @@ class TicketService:
 
     @staticmethod
     def update(ticket, data, user):
+        from datetime import timedelta
         old_status = ticket.status
+        duration_changed = 'estimated_duration_hours' in data
         for field, value in data.items():
             setattr(ticket, field, value)
         ticket.updated_by = user
         now = timezone.now()
+        if duration_changed and ticket.estimated_duration_hours:
+            ticket.due_at = ticket.created_at + timedelta(hours=float(ticket.estimated_duration_hours))
         if ticket.status in ('resolved',) and old_status not in ('resolved', 'closed') and not ticket.resolved_at:
             ticket.resolved_at = now
         if ticket.status == 'closed' and not ticket.closed_at:
@@ -379,7 +383,14 @@ class ServiceRequestService:
 
     @staticmethod
     def create(ticket_data, sr_data, user, org):
+        from datetime import timedelta
+        catalog_item = sr_data.get('catalog_item')
+        if catalog_item and catalog_item.fulfillment_time_hours and 'estimated_duration_hours' not in ticket_data:
+            ticket_data = {**ticket_data, 'estimated_duration_hours': catalog_item.fulfillment_time_hours}
         ticket = TicketService.create({**ticket_data, 'type': 'service_request'}, user, org)
+        if ticket.estimated_duration_hours and not ticket.due_at:
+            ticket.due_at = ticket.created_at + timedelta(hours=float(ticket.estimated_duration_hours))
+            ticket.save(update_fields=['due_at'])
         sr = ServiceRequest.objects.create(ticket=ticket, **sr_data)
         return sr
 

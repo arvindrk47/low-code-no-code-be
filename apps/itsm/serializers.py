@@ -40,7 +40,8 @@ class TicketListSerializer(serializers.ModelSerializer):
             'id', 'ticket_number', 'title', 'type', 'status', 'priority', 'channel',
             'category', 'category_name', 'submitter', 'submitter_name',
             'assignee', 'assignee_name', 'team', 'team_name',
-            'tags', 'due_at', 'first_response_at', 'resolved_at', 'closed_at',
+            'tags', 'due_at', 'estimated_duration_hours',
+            'first_response_at', 'resolved_at', 'closed_at',
             'created_at', 'updated_at',
         ]
         read_only_fields = ['id', 'ticket_number', 'created_at', 'updated_at']
@@ -60,7 +61,8 @@ class TicketDetailSerializer(serializers.ModelSerializer):
             'category', 'category_name', 'submitter', 'submitter_name',
             'assignee', 'assignee_name', 'team', 'team_name',
             'sla_policy', 'sla_policy_name', 'tags', 'custom_fields',
-            'due_at', 'first_response_at', 'resolved_at', 'closed_at',
+            'due_at', 'estimated_duration_hours',
+            'first_response_at', 'resolved_at', 'closed_at',
             'created_at', 'updated_at',
         ]
         read_only_fields = ['id', 'ticket_number', 'created_at', 'updated_at']

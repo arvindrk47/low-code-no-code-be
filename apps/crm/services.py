@@ -385,7 +385,7 @@ class CRMDashboardService:
             contact_qs = contact_qs.filter(owner=user)
 
         today = date.today()
-        won_stages = PipelineStage.objects.filter(organization=org, is_won=True)
+        won_stages = PipelineStage.objects.filter(pipeline__organization=org, is_won=True)
 
         pipeline_value = deal_qs.exclude(
             stage__in=won_stages
